@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How to Stay Safe from Phishing</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="hero">
+    <img src="assets/shield.svg" alt="Shield" class="shield"/>
+    <h1>How to Stay Safe from Phishing</h1>
+    <p class="subtitle">Simple, human-friendly guide to spot the fake and stay safe.</p>
+    <button id="startBtn" class="primary">Start Learning</button>
+  </header>
+
+  <main id="content" class="hidden">
+
+    <!-- Shield 1 -->
+    <section class="shield" id="shield-1">
+      <div class="shield-title">1) What is Phishing?</div>
+      <div class="shield-body">
+        <img src="assets/mail.svg" alt="Mail" class="media"/>
+        <p><strong>Phishing</strong> is a trick. Someone sends you a fake message (email, SMS, chat) to make you click a bad link or share your password/OTP/card details.</p>
+        <ul>
+          <li>They pretend to be a bank, office, courier, or a friend.</li>
+          <li>They create <em>fear</em> or <em>urgency</em> — “Account locked!”</li>
+          <li>The goal is to steal money or access.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Shield 2 -->
+    <section class="shield" id="shield-2">
+      <div class="shield-title">2) How to Spot a Fake Message</div>
+      <div class="shield-body">
+        <img src="assets/link.svg" alt="Link" class="media"/>
+        <ol>
+          <li>Check the sender address carefully. Look for extra letters or wrong domain.</li>
+          <li>Hover on links. The real site name should match the brand.</li>
+          <li>Beware of files you didn’t ask for (zip, exe, doc, pdf).</li>
+          <li>Spelling errors, generic “Dear user”, or strange tone = red flag.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Shield 3 -->
+    <section class="shield" id="shield-3">
+      <div class="shield-title">3) Fake Website Signs</div>
+      <div class="shield-body">
+        <img src="assets/warning.svg" alt="Warning" class="media"/>
+        <p>Before you type your password, check:</p>
+        <ul>
+          <li>Website address (URL) — fake: <code>paypa1.com</code>, real: <code>paypal.com</code></li>
+          <li>Lock icon (HTTPS) is required, but not enough. Still verify the domain.</li>
+          <li>Too many pop‑ups or forced downloads = unsafe.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Shield 4 -->
+    <section class="shield" id="shield-4">
+      <div class="shield-title">4) What To Do — Safe Steps</div>
+      <div class="shield-body">
+        <img src="assets/flow.svg" alt="Flow diagram" class="media"/>
+        <ul class="good">
+          <li>Stop → Think → Verify from a trusted number or official site.</li>
+          <li>Do not click unknown links. Type the address yourself.</li>
+          <li>Turn on Multi‑Factor Authentication (MFA).</li>
+          <li>Report suspicious emails to IT/Security.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="quiz shield" id="quiz">
+      <div class="shield-title">Quick Check — What Did You Learn?</div>
+      <div class="shield-body">
+        <p>Answer 10 questions. Levels: <strong>Easy (1–4)</strong>, <strong>Normal (5–7)</strong>, <strong>Hard (8–10)</strong>.</p>
+        <div id="quizContainer"></div>
+        <button id="submitQuiz" class="primary">Submit Answers</button>
+        <div id="quizResult" class="result hidden"></div>
+      </div>
+    </section>
+
+    <section class="end shield" id="end">
+      <div class="shield-title">Great job! Stay safe online 🛡️</div>
+      <div class="shield-body center">
+        <audio controls src="assets/narration_placeholder.wav"></audio>
+        <p>You can replace the audio with a real MP3 narration (see <code>AUDIO_VIDEO_INSTRUCTIONS.txt</code>).</p>
+        <button id="finishBtn" class="secondary">Finish → Back to Top</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+  const startBtn = document.getElementById('startBtn');
+  const content = document.getElementById('content');
+  const quizContainer = document.getElementById('quizContainer');
+  const submitQuiz = document.getElementById('submitQuiz');
+  const quizResult = document.getElementById('quizResult');
+  const finishBtn = document.getElementById('finishBtn');
+
+  startBtn.addEventListener('click', () => {
+    content.classList.remove('hidden');
+    window.scrollTo({ top: document.getElementById('shield-1').offsetTop - 10, behavior: 'smooth' });
+  });
+
+  finishBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    content.classList.add('hidden');
+  });
+
+  // 10 MCQs
+  const quiz = [
+    // Easy 1-4
+    {q:'Phishing tries to make you do what?', opts:['Click bad links or share secrets','Clean your inbox','Buy antivirus only'], a:0, level:'Easy'},
+    {q:'Which looks suspicious?', opts:['account-security@paypa1.com','support@paypal.com'], a:0, level:'Easy'},
+    {q:'A message says: “Your account is locked! Click now!” What should you do?', opts:['Stop and verify on official app/site','Click to fix quickly'], a:0, level:'Easy'},
+    {q:'Should you download an unknown attachment?', opts:['No','Yes'], a:0, level:'Easy'},
+
+    // Normal 5-7
+    {q:'Best way to check a link?', opts:['Hover and read the real site name','Trust the logo'], a:0, level:'Normal'},
+    {q:'Which is safer?', opts:['Type the bank URL yourself','Use random link from SMS'], a:0, level:'Normal'},
+    {q:'An email says “Send your OTP to continue.” Correct action?', opts:['Never share OTP; report it','Share OTP because it is urgent'], a:0, level:'Normal'},
+
+    // Hard 8-10
+    {q:'HTTPS (lock icon) means:', opts:['Connection is encrypted but site can still be fake','Everything is always safe'], a:0, level:'Hard'},
+    {q:'Signs of fake website include:', opts:['Misspelled domain & many pop‑ups','Simple layout only'], a:0, level:'Hard'},
+    {q:'Good anti‑phishing habit:', opts:['Use MFA and report suspicious emails','Use the same password everywhere'], a:0, level:'Hard'},
+  ];
+
+  function renderQuiz(){
+    quizContainer.innerHTML = '';
+    quiz.forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.className = 'q';
+      div.innerHTML = \`
+        <div class="meta">Q\${idx+1} • \${item.level}</div>
+        <div class="text">\${item.q}</div>
+        <div class="opts">
+          \${item.opts.map((o,i)=>\`<label><input type="radio" name="q\${idx}" value="\${i}"> \${o}</label>\`).join('')}
+        </div>
+      \`;
+      quizContainer.appendChild(div);
+    });
+  }
+  renderQuiz();
+
+  submitQuiz.addEventListener('click', () => {
+    let score = 0; let total = quiz.length;
+    quiz.forEach((item, idx) => {
+      const sel = document.querySelector('input[name="q'+idx+'"]:checked');
+      if(sel && Number(sel.value) === item.a){ score++; }
+    });
+    quizResult.classList.remove('hidden');
+    quizResult.textContent = 'Your Score: ' + score + ' / ' + total + (score===total ? ' ✅ Excellent!' : score>=7 ? ' 👍 Good job!' : ' Keep practicing!');
+    document.getElementById('end').scrollIntoView({behavior:'smooth'});
+  });
+  </script>
+</body>
+</html>

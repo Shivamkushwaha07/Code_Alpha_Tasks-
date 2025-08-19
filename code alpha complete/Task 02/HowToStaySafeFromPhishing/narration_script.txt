@@ -1,0 +1,9 @@
+How to Stay Safe from Phishing — Simple Narration
+1) Phishing means tricking you into clicking bad links or sharing secrets.
+2) Pause and check the sender. Look at the full email address.
+3) Hover on links. Check if the website name is real.
+4) Do not download unknown files. They can be harmful.
+5) Never share OTPs or passwords. Real companies will never ask.
+6) If a message feels urgent or scary, stop and verify from a trusted source.
+7) Use multi‑factor authentication. It protects your account.
+8) Report suspicious emails to your IT/security team.

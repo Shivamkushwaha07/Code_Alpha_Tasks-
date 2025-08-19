@@ -1,0 +1,23 @@
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#0b1220;color:#e6eef8}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 16px;text-align:center;background:linear-gradient(180deg,#0e172a 0%,#0b1220 100%);border-bottom:1px solid #13264d}
+.hero .shield{width:84px;height:auto;margin-bottom:12px}
+h1{margin:6px 0 4px 0;font-size:28px}
+.subtitle{color:#9fb0c8;margin:4px 0 16px 0}
+.primary,.secondary{padding:10px 14px;border-radius:10px;border:none;cursor:pointer}
+.primary{background:#2563eb;color:#fff}.primary:hover{background:#1e40af}
+.secondary{background:#0e172a;color:#cfe1ff;border:1px solid #18345f}
+.hidden{display:none}
+main{max-width:980px;margin:0 auto;padding:18px}
+.shield{background:#0e172a;border:1px solid #112240;margin:16px 0;border-radius:16px;overflow:hidden}
+.shield-title{background:#0d1b36;color:#9fc2ff;padding:12px 16px;font-weight:700;border-bottom:1px solid #112240}
+.shield-body{padding:14px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.media{width:200px;max-width:100%;border:1px solid #1f3a6d;border-radius:12px;background:#0b1b33;padding:8px}
+ul,ol{margin:8px 0 0 18px}
+.good li{color:#bbf7d0}
+.quiz .q{padding:12px;border:1px solid #193255;border-radius:12px;margin:10px 0;background:#091630}
+.q .meta{color:#93a4c3;font-size:12px;margin-bottom:6px}
+.q .text{font-size:15px;margin-bottom:6px}
+.q .opts label{display:block;margin:4px 0}
+.result{margin-top:12px;background:#0b1b33;border:1px solid #1f3a6d;padding:10px;border-radius:10px}
+.center{text-align:center}
+audio{margin:8px 0}

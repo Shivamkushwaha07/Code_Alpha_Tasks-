@@ -1,0 +1,18 @@
+# Audio & Video Build (Offline-friendly)
+
+This project includes a placeholder WAV (assets/narration_placeholder.wav).
+To generate real human narration (MP3) and a video slideshow (MP4), use:
+
+## Option A: edge-tts (Windows/Linux, needs Internet)
+edge-tts --text-file narration_script.txt --write-media narration.mp3 --voice en-US-JennyNeural
+
+## Option B: macOS built-in TTS + ffmpeg (offline)
+say -v "Samantha" -f narration_script.txt -o narration.aiff
+ffmpeg -i narration.aiff -b:a 192k narration.mp3
+
+## Create a simple slideshow MP4 with images and the MP3
+# (Install ffmpeg; replace durations as you like)
+ffmpeg -loop 1 -t 6 -i assets/shield.svg        -loop 1 -t 6 -i assets/mail.svg        -loop 1 -t 6 -i assets/link.svg        -loop 1 -t 6 -i assets/warning.svg        -loop 1 -t 6 -i assets/flow.svg        -filter_complex "[0:v][1:v][2:v][3:v][4:v]concat=n=5:v=1:a=0,format=yuv420p" slides.mp4
+ffmpeg -i slides.mp4 -i narration.mp3 -c:v copy -shortest -c:a aac training_video.mp4
+
+Subtitles (WebVTT) provided in subtitles.vtt; you can upload alongside the video on platforms that support it.

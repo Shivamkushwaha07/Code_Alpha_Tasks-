@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PacketVision – Live Packet Sniffer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="header">👁️ PacketVision — Live Packet Sniffer</header>
+
+  <section class="controls">
+    <button onclick="post('/start')">Start</button>
+    <button onclick="post('/stop')">Stop</button>
+    <select id="proto" onchange="refresh()">
+      <option>ALL</option><option>TCP</option><option>UDP</option>
+      <option>ICMP</option><option>ARP</option><option>IP</option>
+    </select>
+    <input id="src" placeholder="Source IP">
+    <input id="dst" placeholder="Destination IP">
+    <input id="q" placeholder="Search text">
+    <button onclick="exportPcap()">Export PCAP</button>
+  </section>
+
+  <section class="stats">
+    <div class="card"><div class="k">Total</div><div id="total" class="v">0</div></div>
+    <div class="card"><div class="k">Latest Src</div><div id="ls" class="v">-</div></div>
+    <div class="card"><div class="k">Latest Dst</div><div id="ld" class="v">-</div></div>
+  </section>
+
+  <section class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Time</th><th>Src</th><th>S.Port</th><th>Dst</th><th>D.Port</th><th>Proto</th><th>Size</th><th>Flag</th><th>Info</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+<script>
+function post(url){ fetch(url,{method:'POST'}).then(()=>refresh()); }
+async function exportPcap(){
+  const r = await fetch('/export');
+  const j = await r.json();
+  if(j.ok){ window.location = j.file; } else { alert('No packets to export'); }
+}
+async function refresh(){
+  const proto = document.getElementById('proto').value;
+  const src = document.getElementById('src').value;
+  const dst = document.getElementById('dst').value;
+  const q = document.getElementById('q').value;
+  const r = await fetch(`/packets?proto=${encodeURIComponent(proto)}&src=${encodeURIComponent(src)}&dst=${encodeURIComponent(dst)}&q=${encodeURIComponent(q)}`);
+  const data = await r.json();
+  const tbody = document.getElementById('rows');
+  tbody.innerHTML='';
+  data.forEach(p=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${p.time}</td><td>${p.src}</td><td>${p.sport}</td><td>${p.dst}</td><td>${p.dport}</td><td>${p.proto}</td><td>${p.size}</td><td>${p.suspicious||''}</td><td class="left">${p.info}</td>`;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('total').innerText = data.length;
+  document.getElementById('ls').innerText = data[0]?.src || '-';
+  document.getElementById('ld').innerText = data[0]?.dst || '-';
+}
+setInterval(refresh, 2000);
+</script>
+</body>
+</html>
